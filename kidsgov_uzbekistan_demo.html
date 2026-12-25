@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0756b8">
+<title>KidsGov Uzbekistan — Demo</title>
+<style>
+:root{--blue:#0756b8;--blue2:#eaf3ff;--ink:#17243a;--muted:#65758b;--line:#e3eaf2;--bg:#f4f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#06499e,#0874d1);color:white;padding:22px max(18px,calc((100% - 1080px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:19px}.brand h1{font-size:20px;margin:0}.brand small{display:block;opacity:.85;margin-top:4px}.demo{font-size:12px;background:#ffffff24;border:1px solid #ffffff55;padding:7px 10px;border-radius:20px}
+.hero{max-width:1080px;margin:22px auto 0}.hero h2{font-size:27px;margin:0 0 8px}.hero p{margin:0;max-width:650px;line-height:1.5;color:#e6f1ff}
+main{max-width:1080px;margin:22px auto;padding:0 16px 35px}.notice{background:#fff8e6;border:1px solid #f1d99a;border-radius:12px;padding:12px 14px;color:#765514;font-size:13px;line-height:1.45;margin-bottom:20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:20px 0 12px}.section-head h3{margin:0;font-size:19px}.section-head span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;text-align:left;cursor:pointer;min-height:145px;box-shadow:0 2px 7px #1a35520a;transition:.15s}.tile:hover{border-color:#8bb8ed;transform:translateY(-2px)}.ico{width:43px;height:43px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;font-size:22px;margin-bottom:12px}.tile b{display:block;font-size:15px;margin-bottom:5px}.tile small{color:var(--muted);line-height:1.4}
+.panel{margin-top:20px;background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.panel h3{margin:0 0 12px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button,.back{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;text-align:left;color:var(--ink);cursor:pointer}.quick button:hover,.back:hover{background:var(--blue2)}
+#detail{display:none}.detail-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}.detail-title .ico{margin:0}.detail-title h3{margin:0}.detail-copy{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-block;background:#edf5ff;color:#0756b8;padding:5px 9px;border-radius:20px;font-size:12px;margin:4px 4px 4px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 25px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.hero{margin:20px 0 0}.hero h2{font-size:23px}.quick{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:13px;min-height:140px}.brand h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">KG</div><div><h1>KidsGov Uzbekistan</h1><small>Bolalar va o‘smirlar uchun xizmatlar</small></div></div>
+  <div class="demo">DEMO • Rasmiy davlat ilovasi emas</div>
+ </div>
+ <div class="hero"><h2>Kerakli xizmatlar — bir joyda</h2><p>Ta’lim, huquqlar, sog‘liq va yoshlar imkoniyatlari haqida tushunarli ma’lumotlar.</p></div>
+</header>
+<main>
+ <div class="notice"><b>Sinov prototipi.</b> Bu sahifa namoyish uchun yaratilgan. Haqiqiy davlat xizmatlari, hujjatlar yoki shaxsiy ma’lumotlar bilan ulanmagan. Hech qanday maxfiy ma’lumot kiritmang.</div>
+ <section id="home">
+  <div class="section-head"><h3>Bo‘limlar</h3><span>Bo‘limni tanlang</span></div>
+  <div class="grid">
+   <button class="tile" onclick="show('docs')"><div class="ico">🪪</div><b>Hujjatlar</b><small>Hujjatlar haqida ma’lumot va rasmiy manbalar</small></button>
+   <button class="tile" onclick="show('study')"><div class="ico">📚</div><b>Ta’lim</b><small>Maktab, o‘qish va foydali resurslar</small></button>
+   <button class="tile" onclick="show('health')"><div class="ico">🏥</div><b>Sog‘liq</b><small>Sog‘lom turmush va tibbiy yordam</small></button>
+   <button class="tile" onclick="show('rights')"><div class="ico">⚖️</div><b>Bolalar huquqlari</b><small>Huquqlar va yordam so‘rash yo‘llari</small></button>
+   <button class="tile" onclick="show('youth')"><div class="ico">🏅</div><b>Yoshlar imkoniyatlari</b><small>Tanlovlar, to‘garaklar va loyihalar</small></button>
+   <button class="tile" onclick="show('help')"><div class="ico">☎️</div><b>Yordam</b><small>Ishonchli yordam manbalari</small></button>
+  </div>
+  <div class="panel"><h3>Tezkor havolalar</h3><div class="quick">
+   <button onclick="window.open('https://my.gov.uz','_blank')">🌐 MyGov rasmiy portali ↗</button>
+   <button onclick="window.open('https://lex.uz','_blank')">📖 LexUZ qonunchilik bazasi ↗</button>
+   <button onclick="window.open('https://uzedu.uz','_blank')">🏫 Maktabgacha va maktab ta’limi ↗</button>
+   <button onclick="window.open('https://gov.uz','_blank')">🇺🇿 O‘zbekiston hukumat portali ↗</button>
+  </div></div>
+ </section>
+ <section id="detail" class="panel">
+  <button class="back" onclick="goHome()">← Bosh sahifaga</button>
+  <div class="detail-title" style="margin-top:16px"><div class="ico" id="dicon">📚</div><h3 id="dtitle">Bo‘lim</h3></div>
+  <p class="detail-copy" id="ddesc"></p>
+  <div id="dlinks"></div>
+ </section>
+</main>
+<footer>KidsGov Uzbekistan • Dastlabki demo-prototip • 2026</footer>
+<script>
+const data={
+ docs:{icon:'🪪',title:'Hujjatlar',desc:'Shaxsiy hujjatlar bo‘yicha ma’lumot olish uchun ota-ona yoki qonuniy vakil bilan rasmiy xizmatlardan foydalaning. Bu demo hujjatlarni saqlamaydi.',links:[['MyGov rasmiy portali','https://my.gov.uz'],['Davlat xizmatlari','https://gov.uz']]},
+ study:{icon:'📚',title:'Ta’lim',desc:'Maktab, fanlar va ta’lim imkoniyatlari haqida foydali ma’lumotlar. Baholar va kundalik ma’lumotlari bu prototipga ulanmagan.',links:[['Maktab ta’limi portali','https://uzedu.uz'],['Elektron hukumat','https://my.gov.uz']]},
+ health:{icon:'🏥',title:'Sog‘liq',desc:'Sog‘liq bilan bog‘liq savollarda ota-ona yoki ishonchli katta bilan gaplashing. Shoshilinch vaziyatda mahalliy tez yordam xizmatiga murojaat qiling.',links:[['Sog‘liqni saqlash vazirligi','https://gov.uz/oz/ssv']]},
+ rights:{icon:'⚖️',title:'Bolalar huquqlari',desc:'Har bir bola ta’lim olish, himoyalanish va hurmat bilan muomala ko‘rilish huquqiga ega. Rasmiy qonun matnlarini LexUZ orqali tekshiring.',links:[['LexUZ','https://lex.uz'],['Bolalar huquqlari haqida','https://gov.uz']]},
+ youth:{icon:'🏅',title:'Yoshlar imkoniyatlari',desc:'Tanlovlar, to‘garaklar va loyihalar haqidagi e’lonlarni rasmiy tashkilotlar sahifalaridan tekshiring.',links:[['Yoshlar ishlari agentligi','https:// gov.uz/oz/yoshlar']]},
+ help:{icon:'☎️',title:'Yordam',desc:'Agar o‘zingizni xavfsiz his qilmasangiz yoki yordam kerak bo‘lsa, ota-ona, o‘qituvchi yoki ishonchli katta odamga ayting. Bu demo favqulodda murojaatlarni qabul qilmaydi.',links:[['Rasmiy hukumat portali','https://gov.uz']]}
+};
+function show(k){const d=data[k];document.getElementById('home').style.display='none';document.getElementById('detail').style.display='block';document.getElementById('dicon').textContent=d.icon;document.getElementById('dtitle').textContent=d.title;document.getElementById('ddesc').textContent=d.desc;document.getElementById('dlinks').innerHTML=d.links.map(x=>'<a class="tag" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('')}
+function goHome(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block'}
+</script>
+</body></html>
